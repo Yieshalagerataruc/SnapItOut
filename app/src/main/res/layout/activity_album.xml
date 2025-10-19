@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -7,6 +8,7 @@
     android:background="#F1ECF2"
     tools:context=".AlbumActivity">
 
+    <!-- Top Toolbar -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/materialToolbar"
         android:layout_width="match_parent"
@@ -14,10 +16,11 @@
         android:background="#E9D0BC"
         android:minHeight="?attr/actionBarSize"
         android:theme="?attr/actionBarTheme"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Album Title -->
     <TextView
         android:id="@+id/AlbumTxt"
         android:layout_width="wrap_content"
@@ -33,12 +36,34 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintVertical_bias="0.5" />
 
+    <!-- Profile Icon -->
+    <ImageView
+        android:id="@+id/profileIcon"
+        android:layout_width="45dp"
+        android:layout_height="50dp"
+        app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/materialToolbar"
+        app:srcCompat="@drawable/user_profile" />
+
+    <!-- Logo -->
+    <ImageView
+        android:id="@+id/imageView2"
+        android:layout_width="69dp"
+        android:layout_height="57dp"
+        app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/materialToolbar"
+        app:srcCompat="@drawable/logologo" />
+
+    <!-- ScrollView for Album Images -->
     <ScrollView
+        android:id="@+id/albumScroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
         app:layout_constraintTop_toBottomOf="@id/materialToolbar"
-        app:layout_constraintBottom_toTopOf="@id/materialToolbar2"
+        app:layout_constraintBottom_toTopOf="@id/collageButtonGroup"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -53,48 +78,97 @@
             android:useDefaultMargins="true" />
     </ScrollView>
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/materialToolbar2"
-        android:layout_width="match_parent"
-        android:layout_height="58dp"
-        android:background="#E9D0BC"
+    <!-- AI Generated Image Preview -->
+    <ImageView
+        android:id="@+id/aiGeneratedImageView"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:layout_margin="8dp"
+        android:scaleType="centerCrop"
+        android:contentDescription="AI Scrapbook Preview"
+        app:layout_constraintTop_toBottomOf="@id/albumScroll"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Collage Buttons (Auto + Scrapbook + Shape + AI) -->
+    <LinearLayout
+        android:id="@+id/collageButtonGroup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_margin="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <ImageView
-        android:id="@+id/profileIcon"
-        android:layout_width="45dp"
-        android:layout_height="50dp"
-        app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.9"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/materialToolbar"
-        app:srcCompat="@drawable/user_profile" />
+        app:layout_constraintEnd_toEndOf="parent">
 
-    <ImageView
-        android:id="@+id/imageView2"
-        android:layout_width="69dp"
-        android:layout_height="57dp"
-        app:layout_constraintBottom_toBottomOf="@id/materialToolbar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.15"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/materialToolbar"
-        app:layout_constraintVertical_bias="1.0"
-        app:srcCompat="@drawable/logologo" />
+        <!-- Auto Collage -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/autoCollageButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Auto Collage"
+            android:textStyle="bold"
+            android:fontFamily="@font/lora"
+            android:backgroundTint="#FFB74D"
+            android:textColor="@color/black"
+            app:cornerRadius="12dp"
+            android:layout_marginEnd="6dp" />
 
+        <!-- Scrapbook Collage -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/scrapbookCollageButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Scrapbook"
+            android:textStyle="bold"
+            android:fontFamily="@font/lora"
+            android:backgroundTint="#FFB74D"
+            android:textColor="@color/black"
+            app:cornerRadius="12dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp" />
+
+        <!-- Shape Collage -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/shapeCollageButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Shape Collage"
+            android:textStyle="bold"
+            android:fontFamily="@font/lora"
+            android:backgroundTint="#FFB74D"
+            android:textColor="@color/black"
+            app:cornerRadius="12dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp" />
+
+        <!-- AI Scrapbook -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/aiScrapbookButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="AI Scrapbook"
+            android:textStyle="bold"
+            android:fontFamily="@font/lora"
+            android:backgroundTint="#FFB74D"
+            android:textColor="@color/black"
+            app:cornerRadius="12dp"
+            android:layout_marginStart="6dp" />
+    </LinearLayout>
+
+    <!-- Home Button -->
     <ImageView
         android:id="@+id/imageView5"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        app:layout_constraintBottom_toBottomOf="@id/materialToolbar2"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.1"
+        android:layout_margin="8dp"
+        app:layout_constraintBottom_toBottomOf="@id/collageButtonGroup"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.99"
         app:srcCompat="@drawable/home" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
