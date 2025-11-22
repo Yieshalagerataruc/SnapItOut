@@ -10,6 +10,9 @@
     <!-- ✅ Camera permission -->
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <!-- ✅ Internet permission for uploads and search -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- ✅ For Android 10 and below -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
@@ -26,7 +29,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/Theme.SnapItOut"
-        tools:targetApi="31">
+        tools:targetApi="31"
+        android:usesCleartextTraffic="true">
 
         <!-- 📂 FileProvider for camera photo saving -->
         <provider

@@ -1,5 +1,12 @@
 <resources>
     <string name="app_name">SnapItOut</string>
     <string name="default_web_client_id">12291873383-r04govuka2422u3oa8fftkve5a013q88.apps.googleusercontent.com</string>
-
+    <string name="upload_template">Upload Template</string>
+    <string name="select_image">Select Image</string>
+    <string name="enter_template_name">Enter Template Name</string>
+    <string name="upload">Upload</string>
+    <string name="search_templates">Search templates...</string>
+    <string name="search">Search</string>
+    <string name="frames">Frames</string>
+    <string name="upload_new_template">Upload New Template</string>
 </resources>
